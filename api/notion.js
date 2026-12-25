@@ -1,3 +1,5 @@
+import { verifyOwnerCfJwt } from './_cf-access.js';
+
 export default async function handler(req, res) {
   // Handle CORS preflight
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -23,7 +25,10 @@ export default async function handler(req, res) {
     const bearer = rawAuth.replace(/^Bearer\s+/i, '').trim();
 
     let upstreamToken = '';
-    if (!bearer) {
+    if (await verifyOwnerCfJwt(req)) {
+      // Authenticated via Cloudflare Access on hq.rawshn.com.
+      upstreamToken = notionToken;
+    } else if (!bearer) {
       return res.status(401).json({
         error: 'Access code required. Enter the focus access code to continue.',
       });

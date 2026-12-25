@@ -1,3 +1,5 @@
+import { verifyOwnerCfJwt } from './_cf-access.js';
+
 // Serverless focus session presence relay for cross-device sync.
 // Allows mobile, macOS, and Web PWA clients linked to the same account
 // to detect active focus sessions across devices in real time.
@@ -33,7 +35,9 @@ export default async function handler(req, res) {
     const bearer = rawAuth.replace(/^Bearer\s+/i, '').trim();
 
     let accountKey = '';
-    if (!bearer) {
+    if (await verifyOwnerCfJwt(req)) {
+      accountKey = 'focus_access_token_account';
+    } else if (!bearer) {
       return res.status(401).json({
         error: 'Access code required. Enter the focus access code to continue.',
       });
