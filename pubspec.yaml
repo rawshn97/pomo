@@ -1,6 +1,6 @@
 name: pomo
 description: Cross-platform Pomodoro timer with hourly time tracking, Notion PARA sync, and RGB webhooks
-version: 1.5.4+18
+version: 1.5.5+19
 publish_to: none
 
 environment:
