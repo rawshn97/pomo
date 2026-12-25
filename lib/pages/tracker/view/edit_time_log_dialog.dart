@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:pomo/helpers/time_log_analytics_helper.dart';
 import 'package:pomo/models/hourly_log.dart';
@@ -108,7 +109,7 @@ class _EditTimeLogDialogState extends State<EditTimeLogDialog> {
       await Prefs.deleteHourlyLog(widget.log.id);
       if (widget.log.notionPageId != null &&
           Prefs.enableNotionSync &&
-          Prefs.notionApiKey.isNotEmpty) {
+          (kIsWeb || Prefs.notionApiKey.isNotEmpty)) {
         unawaited(
           NotionService()
               .deletePage(widget.log.notionPageId!)
@@ -142,7 +143,7 @@ class _EditTimeLogDialogState extends State<EditTimeLogDialog> {
       await Prefs.saveHourlyLog(updated);
 
       if (Prefs.enableNotionSync &&
-          Prefs.notionApiKey.isNotEmpty &&
+          (kIsWeb || Prefs.notionApiKey.isNotEmpty) &&
           Prefs.notionHourlyTimelineDatabaseId.isNotEmpty) {
         unawaited(NotionSyncService().syncHourlyLog(updated));
       }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:pomo/helpers/quiet_hours_helper.dart';
 import 'package:pomo/helpers/timer_tag_credit_helper.dart';
 import 'package:pomo/models/hourly_log.dart';
@@ -52,7 +53,7 @@ class HourlyLogWriter {
       count++;
       if (syncToNotion &&
           Prefs.enableNotionSync &&
-          Prefs.notionApiKey.isNotEmpty &&
+          (kIsWeb || Prefs.notionApiKey.isNotEmpty) &&
           Prefs.notionHourlyTimelineDatabaseId.isNotEmpty) {
         unawaited(NotionSyncService().syncHourlyLog(log));
       }
@@ -134,7 +135,7 @@ class HourlyLogWriter {
       count += splits.where((mins) => mins > 0).length;
       if (syncToNotion &&
           Prefs.enableNotionSync &&
-          Prefs.notionApiKey.isNotEmpty &&
+          (kIsWeb || Prefs.notionApiKey.isNotEmpty) &&
           Prefs.notionHourlyTimelineDatabaseId.isNotEmpty) {
         for (final log in merged) {
           unawaited(NotionSyncService().syncHourlyLog(log));

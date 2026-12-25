@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:pomo/models/notion_task.dart';
 import 'package:pomo/services/notion_service.dart';
 import 'package:pomo/singletons/prefs.dart';
@@ -15,7 +16,7 @@ class NotionTasksCubit extends Cubit<NotionTasksState> {
   final NotionService _notionService;
 
   Future<void> fetchTasks() async {
-    if (Prefs.notionApiKey.isEmpty) {
+    if (!kIsWeb && Prefs.notionApiKey.isEmpty) {
       emit(
         state.copyWith(
           status: () => NotionTasksStatus.failure,
@@ -68,10 +69,15 @@ class NotionTasksCubit extends Cubit<NotionTasksState> {
               '(`${Prefs.notionProxyUrl}`) or Database ID '
               '(`${Prefs.notionDatabaseId}`) in Settings are correct.';
         } else if (statusCode == 401) {
-          final configured = Prefs.notionApiKey.isNotEmpty;
-          message = 'Unauthorized (401) from:\n$uri\n\n'
-              'Please check your Notion API Token '
-              '(`${configured ? "Configured" : "Empty"}`) in Settings.';
+          if (kIsWeb) {
+            message = 'Unauthorized (401) from:\n$uri\n\n'
+                'Please sign in through Cloudflare Access and reload the page.';
+          } else {
+            final configured = Prefs.notionApiKey.isNotEmpty;
+            message = 'Unauthorized (401) from:\n$uri\n\n'
+                'Please check your Notion API Token '
+                '(`${configured ? "Configured" : "Empty"}`) in Settings.';
+          }
         } else {
           final code = statusCode ?? 'Unknown';
           message = 'Network Error ($code) calling:\n$uri\n\n'

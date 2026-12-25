@@ -410,7 +410,7 @@ class NotionSyncService {
 
     if (!Prefs.enableNotionSync ||
         Prefs.notionHourlyTimelineDatabaseId.trim().isEmpty ||
-        Prefs.notionApiKey.isEmpty) {
+        (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       await Prefs.replaceHourlyLogsForHour(dateStr, hour, logs);
       return (success: true, logs: logs);
     }
@@ -473,7 +473,7 @@ class NotionSyncService {
   ) async {
     if (!Prefs.enableNotionSync ||
         Prefs.notionHourlyTimelineDatabaseId.trim().isEmpty ||
-        Prefs.notionApiKey.isEmpty) {
+        (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       return Prefs.hourlyLogs
           .where((log) => log.dateStr == dateStr && log.hour == hour)
           .toList();
@@ -618,7 +618,7 @@ class NotionSyncService {
   Future<int> syncActivityTags() async {
     if (!Prefs.enableNotionSync ||
         Prefs.notionHourlyTimelineDatabaseId.trim().isEmpty ||
-        Prefs.notionApiKey.isEmpty) {
+        (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       return 0;
     }
 
@@ -790,7 +790,7 @@ class NotionSyncService {
     await Prefs.saveTrackerTag(tag);
     if (!Prefs.enableNotionSync ||
         Prefs.notionHourlyTimelineDatabaseId.trim().isEmpty ||
-        Prefs.notionApiKey.isEmpty) {
+        (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       await TagRegistryWriter.writeIfPossible();
       return;
     }
@@ -826,7 +826,7 @@ class NotionSyncService {
     await Prefs.deleteTrackerTag(tag.id);
     if (!Prefs.enableNotionSync ||
         Prefs.notionHourlyTimelineDatabaseId.trim().isEmpty ||
-        Prefs.notionApiKey.isEmpty) {
+        (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       await TagRegistryWriter.writeIfPossible();
       return;
     }
@@ -875,7 +875,7 @@ class NotionSyncService {
   /// Attempts to retry syncing all offline pending hourly logs stored in
   /// [Prefs.pendingHourlyLogs].
   Future<int> flushPendingHourlyLogs() async {
-    if (!Prefs.enableNotionSync || Prefs.notionApiKey.isEmpty) {
+    if (!Prefs.enableNotionSync || (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       return 0;
     }
 
@@ -951,7 +951,7 @@ class NotionSyncService {
   /// Attempts to retry logging all offline pending time logs stored in
   /// [Prefs.pendingTimeLogs].
   Future<int> flushPendingLogs() async {
-    if (!Prefs.enableNotionSync || Prefs.notionApiKey.isEmpty) {
+    if (!Prefs.enableNotionSync || (!kIsWeb && Prefs.notionApiKey.isEmpty)) {
       return 0;
     }
 

@@ -142,7 +142,7 @@ class NotionService {
     bool dueThisWeek = false,
   }) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) {
+    if (!kIsWeb && apiKey.isEmpty) {
       throw Exception('Focus access code not configured.');
     }
 
@@ -240,7 +240,7 @@ class NotionService {
     String? searchKeyword,
   }) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) {
+    if (!kIsWeb && apiKey.isEmpty) {
       return [];
     }
 
@@ -300,7 +300,7 @@ class NotionService {
   /// of any related `projectId` page from the Notion API if not already known.
   Future<List<NotionTask>> resolveProjectTitles(List<NotionTask> tasks) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) return tasks;
+    if (!kIsWeb && apiKey.isEmpty) return tasks;
 
     final missingIds = <String>{};
     for (final t in tasks) {
@@ -346,7 +346,7 @@ class NotionService {
       return _pageTitleCache[pageId];
     }
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) return null;
+    if (!kIsWeb && apiKey.isEmpty) return null;
 
     try {
       final url = '${_getBaseUrl()}pages/$pageId';
@@ -446,7 +446,7 @@ class NotionService {
   /// Returns the existing row's page ID if found, or null otherwise.
   Future<String?> checkIdempotency(String externalId) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) return null;
+    if (!kIsWeb && apiKey.isEmpty) return null;
 
     final url = '${_getBaseUrl()}databases/$timeLogsDbId/query';
     final payload = {
@@ -480,7 +480,7 @@ class NotionService {
   /// Hourly Timeline DB. Returns the existing row's page ID if found, or null.
   Future<String?> checkHourlyIdempotency(String externalId) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) return null;
+    if (!kIsWeb && apiKey.isEmpty) return null;
 
     final url = '${_getBaseUrl()}databases/$hourlyTimelineDbId/query';
     final payload = {
@@ -516,7 +516,7 @@ class NotionService {
   Future<List<({TrackerTag tag, bool deleted, DateTime updatedAt})>>
       fetchActivityTagRecords() async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty || hourlyTimelineDbId.trim().isEmpty) {
+    if ((!kIsWeb && apiKey.isEmpty) || hourlyTimelineDbId.trim().isEmpty) {
       return [];
     }
 
@@ -559,7 +559,7 @@ class NotionService {
     bool deleted = false,
   }) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty || hourlyTimelineDbId.trim().isEmpty) {
+    if ((!kIsWeb && apiKey.isEmpty) || hourlyTimelineDbId.trim().isEmpty) {
       return false;
     }
 
@@ -711,7 +711,7 @@ class NotionService {
   /// devices (e.g. the PWA) into this install's local storage.
   Future<List<HourlyLog>> fetchHourlyLogs({int daysBack = 90}) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty || hourlyTimelineDbId.trim().isEmpty) {
+    if ((!kIsWeb && apiKey.isEmpty) || hourlyTimelineDbId.trim().isEmpty) {
       return [];
     }
 
@@ -763,7 +763,7 @@ class NotionService {
     int hour,
   ) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty || hourlyTimelineDbId.trim().isEmpty) {
+    if ((!kIsWeb && apiKey.isEmpty) || hourlyTimelineDbId.trim().isEmpty) {
       return [];
     }
 
@@ -882,7 +882,7 @@ class NotionService {
     HourlyLog log,
   ) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) {
+    if (!kIsWeb && apiKey.isEmpty) {
       throw Exception('Focus access code not set.');
     }
 
@@ -1056,7 +1056,7 @@ class NotionService {
     int? totalDurationMinutes,
   }) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) {
+    if (!kIsWeb && apiKey.isEmpty) {
       throw Exception('Focus access code not set.');
     }
 
@@ -1258,7 +1258,7 @@ class NotionService {
     required String newStatus,
   }) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) return false;
+    if (!kIsWeb && apiKey.isEmpty) return false;
 
     final url = '${_getBaseUrl()}pages/$taskId';
     final payload = {
@@ -1288,7 +1288,7 @@ class NotionService {
   /// Archives (deletes) a page in Notion by setting 'archived' to true.
   Future<bool> deletePage(String pageId) async {
     final apiKey = Prefs.notionApiKey;
-    if (apiKey.isEmpty) return false;
+    if (!kIsWeb && apiKey.isEmpty) return false;
 
     final url = '${_getBaseUrl()}pages/$pageId';
     final payload = {

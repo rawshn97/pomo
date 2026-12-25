@@ -228,7 +228,7 @@ class Prefs {
     // If the user has never explicitly toggled the setting, default to true
     // whenever a token is available (either stored or injected via dart-define/env).
     if (!Prefs().sharedPreferences.containsKey(_enableNotionSyncVarName)) {
-      return notionApiKey.isNotEmpty;
+      return kIsWeb || notionApiKey.isNotEmpty;
     }
     return Prefs().sharedPreferences.getBool(_enableNotionSyncVarName) ?? false;
   }

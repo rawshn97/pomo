@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pomo/l10n/l10n.dart';
@@ -13,7 +14,7 @@ class NotionTasksModal extends StatelessWidget {
   const NotionTasksModal({super.key});
 
   static Future<void> show(BuildContext context) async {
-    if (Prefs.notionApiKey.isEmpty) {
+    if (!kIsWeb && Prefs.notionApiKey.isEmpty) {
       final unlocked = await AccessCodeDialog.show(context);
       if (!unlocked || !context.mounted) return;
     }
